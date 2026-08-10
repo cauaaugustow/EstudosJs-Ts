@@ -1,9 +1,10 @@
 const express = require('express');
 const app = express();
 
-// http: //facebook.com.br/profiles/5 -> UrlParams
+// http: //facebook.com.br/profiles/5 -> params
 
-// http: //facebook.com.br/profiles/12345?campanha=googleeads -> Query String
+// http: //facebook.com.br/profiles/12345?campanha=googleeads -> query
+
 
 // profiles/12345?
 // campanha=googleeads &

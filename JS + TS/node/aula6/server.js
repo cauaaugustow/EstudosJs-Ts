@@ -1,16 +1,15 @@
 const express = require('express');
 const app = express();
 
+// http: //facebook.com.br/profiles/5 -> UrlParams
 
-//        CRIAR  LER  ATUALIZAR APAGAR
-//CRUD => CREATE, READ, UPDATE, DELETE
-//         POST    GET    PUT   DELETE
+// http: //facebook.com.br/profiles/12345?campanha=googleeads -> Query String
 
-// http://meusite.com/ <= GET => Entregue a página
-// http://meusite.com/sobre <= GET => Entregue a página /sobre
-// http://meusite.com/contato <= GET => Entregue a página /contato
+// profiles/12345?
+// campanha=googleeads &
+// nome_campanha=seila
 
-// Uma "Porta" se tiver alguma coisa estiver rodadando em determinada porta, ele não irá iniciar e vai da um erro de porta
+app.use(express.urlencoded({extended: true}));
 
 app.get('/', (req, res) => {
     res.send(`<form action= "/" method= "POST">
@@ -19,12 +18,20 @@ app.get('/', (req, res) => {
         </form>`)
 });
 
-app.get('/contato',(req, res) =>{
-    res.send('oi contato')
+app.get('/testes', (req,res)=>{
+    console.log(req.params)
+    console.log(req.query)
+    res.send(req.query)
+})
+
+app.get('/testes/:id_Usuarios', (req,res)=>{
+    console.log(req.params)
+    console.log(req.query)
+    res.send(req.query)
 })
 
 app.post('/', (req, res)=>{
-    res.send('Recebi o formulario')
+    res.send(`O que você me enviou foi ${req.body.nome}`)
 })
 
 app.listen(3000, () =>{

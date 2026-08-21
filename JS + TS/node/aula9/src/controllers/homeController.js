@@ -1,4 +1,4 @@
-exports.paginaInical = (req, res) => {
+exports.paginaInicial = (req, res) => {
     res.render('index');
 };
 
